@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metric Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo">
+        <img src="ChatGPT_Image_Jul_31__2025__12_17_36_PM-removebg-preview.png" style="height: 56px;" />
+        Metric Converter
+      </h1>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Length -->
+    <section id="length" class="conversion-section">
+      <h2>📏 Length Conversion</h2>
+      <input type="number" id="lengthInput" placeholder="Enter value" />
+      <select id="lengthFrom">
+        <option value="in">Inches</option>
+        <option value="ft">Feet</option>
+        <option value="yd">Yards</option>
+        <option value="mi">Miles</option>
+      </select>
+      <span>to</span>
+      <select id="lengthTo">
+        <option value="mm">Millimeters</option>
+        <option value="m">Meters</option>
+        <option value="km">Kilometers</option>
+      </select>
+      <button onclick="convertLength()">Convert</button>
+      <p class="result">Result: <span id="lengthResult"></span></p>
+    </section>
+
+    <!-- Area -->
+    <section id="area" class="conversion-section">
+      <h2>📐 Area Conversion</h2>
+      <input type="number" id="areaInput" placeholder="Enter value" />
+      <select id="areaFrom">
+        <option value="in2">Square Inches</option>
+        <option value="ft2">Square Feet</option>
+        <option value="yd2">Square Yards</option>
+        <option value="ac">Acres</option>
+        <option value="mi2">Square Miles</option>
+      </select>
+      <span>to</span>
+      <select id="areaTo">
+        <option value="mm2">Square Millimeters</option>
+        <option value="m2">Square Meters</option>
+        <option value="ha">Hectares</option>
+        <option value="km2">Square Kilometers</option>
+      </select>
+      <button onclick="convertArea()">Convert</button>
+      <p class="result">Result: <span id="areaResult"></span></p>
+    </section>
+
+    <!-- Mass -->
+    <section id="mass" class="conversion-section">
+      <h2>⚖️ Mass Conversion</h2>
+      <input type="number" id="massInput" placeholder="Enter value" />
+      <select id="massFrom">
+        <option value="oz">Ounces</option>
+        <option value="lb">Pounds</option>
+        <option value="ton">Short Tons</option>
+      </select>
+      <span>to</span>
+      <select id="massTo">
+        <option value="g">Grams</option>
+        <option value="kg">Kilograms</option>
+        <option value="t">Metric Tons</option>
+      </select>
+      <button onclick="convertMass()">Convert</button>
+      <p class="result">Result: <span id="massResult"></span></p>
+    </section>
+
+    <!-- Temperature -->
+    <section id="temperature" class="conversion-section">
+      <h2>🌡️ Temperature Conversion</h2>
+      <input type="number" id="tempInput" placeholder="Enter temperature" />
+      <select id="tempFrom">
+        <option value="f">Fahrenheit</option>
+        <option value="c">Celsius</option>
+      </select>
+      <span>to</span>
+      <select id="tempTo">
+        <option value="c">Celsius</option>
+        <option value="f">Fahrenheit</option>
+      </select>
+      <button onclick="convertTemperature()">Convert</button>
+      <p class="result">Result: <span id="tempResult"></span></p>
+    </section>
+
+    <!-- Collapsible Sections -->
+    <section class="collapsible">
+      <h2 class="collapsible-header">📊 Metric Conversion Chart</h2>
+      <div class="collapsible-content">
+        <ul>
+          <li>1 inch equals 25.4 millimeters, commonly used in precision engineering and product specifications worldwide.</li>
+          <li>1 foot is equivalent to 0.3048 meters, facilitating consistency across architectural and industrial projects.</li>
+          <li>1 mile equals 1.60934 kilometers, enabling accurate mapping and transportation conversions globally.</li>
+          <li>1 acre is defined as 0.404686 hectares, crucial in land management, real estate, and agriculture.</li>
+          <li>1 ounce equals 28.3495 grams, especially relevant in packaging, nutrition, and laboratory work.</li>
+          <li>1 pound converts to 0.453592 kilograms, commonly seen in weightlifting, logistics, and food labeling.</li>
+          <li>Convert Fahrenheit to Celsius using (°F − 32) × 5/9 to align temperature values for international studies.</li>
+          <li>Convert Celsius to Fahrenheit using (°C × 9/5) + 32 for compatibility with US-based systems.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="collapsible">
+      <h2 class="collapsible-header">📚 History of Measurement Units</h2>
+      <div class="collapsible-content">
+        <p>Measurement units have evolved from rudimentary tools such as hands, feet, and seeds, used by ancient civilizations for basic trade and construction. The lack of uniformity made international exchange difficult, as different regions applied their own units with varying standards and accuracy.</p>
+        <p>The modern metric system, developed in France in the 1790s, introduced a logical, decimal-based approach. It led to the globally adopted SI system, now used by scientists, governments, and industries worldwide. The SI system emphasizes consistency and precision, making it ideal for complex calculations and cross-border communication.</p>
+      </div>
+    </section>
+
+    <section class="collapsible">
+      <h2 class="collapsible-header">📰 Articles</h2>
+      <div class="collapsible-content">
+        <p>The International System of Units (SI) consists of seven base units and numerous derived units. These base units form the core of standardized measurement in science, engineering, commerce, and education, ensuring compatibility across disciplines and nations.</p>
+        <p>Advancements in metrology have led to more accurate definitions of units. For instance, the meter is now defined based on the speed of light in a vacuum. Similarly, the kilogram has been redefined using the Planck constant, ensuring long-term reproducibility and eliminating dependence on physical artifacts.</p>
+      </div>
+    </section>
+
+    <section class="collapsible">
+      <h2 class="collapsible-header">❓ Frequently Asked Questions</h2>
+      <div class="collapsible-content">
+        <ul>
+          <li><strong>What is scientific notation?</strong> Scientific notation, like 1.2e3, represents large or small numbers concisely, improving readability and precision in calculations.</li>
+          <li><strong>What is a knot?</strong> A knot is a unit of speed equal to 1.852 kilometers per hour, primarily used in aviation and maritime navigation.</li>
+          <li><strong>How is rainfall measured?</strong> Rainfall is typically recorded in millimeters or inches; for instance, 1 inch equals 25.4 mm, providing an accurate gauge for meteorological data.</li>
+          <li><strong>What’s the difference between a short ton and a metric ton?</strong> A short ton (U.S.) equals 2000 pounds, while a metric ton is 1000 kilograms, commonly used in international shipping and trade.</li>
+          <li><strong>At what temperature are Celsius and Fahrenheit equal?</strong> -40 degrees is the point where Celsius and Fahrenheit scales intersect, a unique crossover point in thermodynamics.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+<footer class="modern-footer" id="footer">
+  <div class="footer-content">
+    <div class="footer-section about">
+      <h2 class="logo-text">Metric<span>Converter</span></h2>
+      <p>Precision meets simplicity. Convert units instantly with science-backed accuracy and modern tools.</p>
+    </div>
+
+    <div class="footer-section links">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="#converter">Converter</a></li>
+        <li><a href="#chart">Charts</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section contact">
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:support@metricconverter.com">support@metricconverter.com</a></p>
+      <p>Phone: +1 8348-3534-82</p>
+    </div>
+  </div>
+
+  <div class="team-title-box">
+  <h2>👥 TEAM: Pixel Metrics</h2>
+</div>
+
+    <div class="team-section">
+      
+       
+  <div class="team-box" onclick="toggleDescription(this)">
+  
+    <div class="team-name">Hussain</div>
+    <div class="team-desc">
+    “Hussain handled the backend logic, focusing on secure login features and system functionality. His contributions ensure that the site runs reliably with strong foundational code.”
+    </div>
+  </div>
+  <div class="team-box" onclick="toggleDescription(this)">
+    <div class="team-name">Waleed</div>
+    <div class="team-desc">
+    “Waleed meticulously designed the website's layout, implemented advanced animations, and crafted the modern interface. His creative vision ensures a smooth and elegant user experience across all devices.”
+
+
+    </div>
+  </div>
+</div>
+<div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Metric Converter. All rights reserved.</p>
+  </div>
+</footer>
+  </footer>
+
+  <script src="script.js"></script>
+  <div class="sidebar">
+  <a href="#length">📏 Length</a>
+  <a href="#area">📐 Area</a>
+  <a href="#mass">⚖️ Mass</a>
+  <a href="#temperature">🌡️ Temp</a>
+  <a href="#chart">📊 Chart</a>
+  <a href="#faq">❓ FAQs</a>
+</div>
+<br><br>
+
+
+</body>
+</html>
